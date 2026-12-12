@@ -1611,3 +1611,11 @@ html.dark .landing-page-root .theme-toggle .icon-moon {
   .landing-page-root nav .nav-logo-mark { width: 48px; }
   .landing-page-root .nav-wordmark { display: none; }
 }
+
+/* Three agents sit inline, right after "argue it out." */
+.landing-page-root .iso-scene.iso-inline { display: inline-block; max-width: none; width: auto; height: 2.9em; margin: -1.1em 0 -0.8em 0.05em; vertical-align: -0.8em; }
+.landing-page-root .hero-content { max-width: 1040px; }
+.landing-page-root .hero-headline { text-wrap: balance; }
+@media (max-width: 640px) {
+  .landing-page-root .iso-scene.iso-inline { display: block; height: auto; width: min(300px, 80%); margin: 12px auto 0; }
+}

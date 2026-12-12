@@ -107,8 +107,8 @@ const C_B = '#10b981'; // emerald
 const C_C = '#3b82f6'; // sapphire
 
 /** Three agents around a shared work table, each with a laptop. */
-export const IsoScene: React.FC = () => (
-  <svg className="iso-scene" viewBox="0 0 640 430" role="img" aria-label="Three robot agents sitting around a shared table, each with a laptop, discussing a problem">
+export const IsoScene: React.FC<{ inline?: boolean }> = ({ inline }) => (
+  <svg className={inline ? 'iso-scene iso-inline' : 'iso-scene'} aria-hidden={inline || undefined} viewBox="0 0 640 430" role="img" aria-label="Three robot agents sitting around a shared table, each with a laptop, discussing a problem">
     <ellipse className="iso-shadow" cx="320" cy="330" rx="250" ry="92" />
     <g transform="translate(0,30)">
 

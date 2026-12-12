@@ -139,7 +139,7 @@ const Landing: React.FC = () => {
 
       <h1 className="hero-headline" id="hero-headline">
         Don't trust one AI.<IdeaBot /><br />
-        Let several <em>argue it out.</em>
+        Let several <em>argue it out.</em><IsoScene inline />
       </h1>
 
       <p className="hero-sub">
@@ -159,7 +159,6 @@ const Landing: React.FC = () => {
       </div>
       <p className="hero-proof">Preliminary MedQA results: 79.3% with 3 models vs 76.3% for the best single model</p>
 
-      <IsoScene />
     </div>
 
     <div className="hero-scroll" aria-hidden="true">
