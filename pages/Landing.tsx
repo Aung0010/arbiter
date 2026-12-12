@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { IsoScene, IdeaBot } from './IsoScene';
 import './landing.css';
 
 const Landing: React.FC = () => {
@@ -137,7 +138,7 @@ const Landing: React.FC = () => {
       <p className="hero-eyebrow">Multi-LLM debate · Open research</p>
 
       <h1 className="hero-headline" id="hero-headline">
-        Don't trust one AI.<br />
+        Don't trust one AI.<IdeaBot /><br />
         Let several <em>argue it out.</em>
       </h1>
 
@@ -158,15 +159,7 @@ const Landing: React.FC = () => {
       </div>
       <p className="hero-proof">Preliminary MedQA results: 79.3% with 3 models vs 76.3% for the best single model</p>
 
-      <div className="debate-preview" role="img" aria-label="Example: three models give different answers, then a judge resolves them">
-        <p className="debate-q"><span>Illustrative example</span> Which drug blocks HIV reverse transcriptase without needing phosphorylation?</p>
-        <div className="debate-row">
-          <div className="debate-model"><b>Model A</b><i>Answer: C</i><small>Lamivudine blocks RT.</small></div>
-          <div className="debate-model"><b>Model B</b><i>Answer: A</i><small>Efavirenz needs no phosphorylation.</small></div>
-          <div className="debate-model"><b>Model C</b><i>Answer: A</i><small>Agrees with B after reviewing A.</small></div>
-        </div>
-        <div className="debate-verdict"><b>Judge verdict: A</b> Only efavirenz binds RT directly. Model A changed its answer after critique.</div>
-      </div>
+      <IsoScene />
     </div>
 
     <div className="hero-scroll" aria-hidden="true">
@@ -231,6 +224,15 @@ const Landing: React.FC = () => {
             <div className="pipeline-step"><div className="pipeline-step-num sapphire" aria-hidden="true">03</div><div className="pipeline-step-text"><h4>Decide</h4><p>A judge model gives the final answer with its reasoning and attribution.</p></div></div>
           </div>
         </div>
+      </div>
+      <div className="debate-preview reveal" role="img" aria-label="Example: three models give different answers, then a judge resolves them">
+        <p className="debate-q"><span>Illustrative example</span> Which drug blocks HIV reverse transcriptase without needing phosphorylation?</p>
+        <div className="debate-row">
+          <div className="debate-model"><b>Model A</b><i>Answer: C</i><small>Lamivudine blocks RT.</small></div>
+          <div className="debate-model"><b>Model B</b><i>Answer: A</i><small>Efavirenz needs no phosphorylation.</small></div>
+          <div className="debate-model"><b>Model C</b><i>Answer: A</i><small>Agrees with B after reviewing A.</small></div>
+        </div>
+        <div className="debate-verdict"><b>Judge verdict: A</b> Only efavirenz binds RT directly. Model A changed its answer after critique.</div>
       </div>
     </div>
   </section>

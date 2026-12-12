@@ -1565,3 +1565,49 @@ html.dark .landing-page-root .theme-toggle .icon-moon {
 .landing-page-root .hero-proof { margin-top: 20px; }
 .landing-page-root .debate-preview { margin-top: 32px; }
 .landing-page-root .hero-scroll { display: none; }
+
+/* ───────── Isometric illustrations ───────── */
+.landing-page-root .iso-scene { display: block; width: 100%; max-width: 680px; height: auto; margin: 24px auto 0; overflow: visible; }
+.landing-page-root .idea-bot { display: inline-block; height: 1.7em; width: auto; vertical-align: -0.28em; margin-left: 0.1em; overflow: visible; }
+.landing-page-root .iso-shadow { fill: var(--c-ink); opacity: 0.08; }
+.landing-page-root .iso-bubble { animation: iso-bob 2.8s ease-in-out infinite; }
+@keyframes iso-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.landing-page-root .debate-preview { margin-top: 64px; }
+
+/* ───────── Navbar: flush, square, full-width, pinned ─────────
+   No radius, no outer padding. Logo, links and buttons are full-height cells
+   that touch the top and bottom edge; CTAs sit flush against the right edge. */
+.landing-page-root nav { position: fixed; top: 0; left: 0; right: 0; width: 100%; height: 56px; padding: 0; border-radius: 0;
+  background: var(--nav-bg-scrolled); border-bottom: 1px solid var(--c-hairline); }
+.landing-page-root .nav-inner { max-width: none; width: 100%; height: 100%; margin: 0; padding: 0; align-items: stretch; }
+.landing-page-root .nav-logo { align-items: stretch; gap: 0; border-right: 1px solid var(--c-hairline); }
+.landing-page-root nav .nav-logo-mark { width: 56px; height: 56px; border-radius: 0; }
+.landing-page-root .nav-wordmark { display: flex; align-items: center; padding: 0 20px; }
+.landing-page-root .nav-links { gap: 0; align-self: stretch; }
+.landing-page-root .nav-links li { display: flex; height: 100%; border-left: 1px solid var(--c-hairline); }
+.landing-page-root .nav-links li:last-child { border-right: 1px solid var(--c-hairline); }
+.landing-page-root .nav-links a { display: flex; align-items: center; height: 100%; padding: 0 22px; transition: background .2s, color .2s; }
+.landing-page-root .nav-links a:hover { background: var(--c-surface-strong); }
+.landing-page-root .nav-cta { gap: 0; align-self: stretch; }
+.landing-page-root .nav-cta > * { height: 100%; border-radius: 0; }
+.landing-page-root .btn-nav { padding: 0 22px; border-left: 1px solid var(--c-hairline); }
+.landing-page-root .btn-nav.secondary:hover { background: var(--c-surface-strong); }
+.landing-page-root .btn-nav.primary { border-left: 0; padding: 0 28px; }
+.landing-page-root nav .theme-toggle { width: 56px; border: 0; border-left: 1px solid var(--c-hairline); }
+.landing-page-root nav .theme-toggle:hover { background: var(--c-surface-strong); }
+.landing-page-root nav :focus-visible { outline-offset: -3px; border-radius: 0; }
+.landing-page-root .hero { padding-top: 88px; }
+@media (max-width: 768px) {
+  .landing-page-root .nav-links.open { top: 56px; padding: 0; }
+  .landing-page-root .nav-links.open li { width: 100%; height: 52px; border: 0; border-bottom: 1px solid var(--c-hairline); }
+  .landing-page-root .nav-links.open li:last-child { border-right: 0; }
+  .landing-page-root .nav-links.open a { padding: 0 20px; }
+  .landing-page-root .nav-wordmark { padding: 0 14px; }
+}
+@media (max-width: 480px) {
+  .landing-page-root .btn-nav { padding: 0 14px; }
+  .landing-page-root .btn-nav.primary { padding: 0 16px; }
+  .landing-page-root nav .theme-toggle { width: 48px; }
+  .landing-page-root nav .nav-logo-mark { width: 48px; }
+  .landing-page-root .nav-wordmark { display: none; }
+}
