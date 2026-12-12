@@ -97,9 +97,9 @@ const Landing: React.FC = () => {
       </a>
 
       <ul className={`nav-links${menuOpen ? ' open' : ''}`} id="nav-links" onClick={() => setMenuOpen(false)}>
-        <li><a href="#about">About</a></li>
-        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
         <li><a href="#results">Results</a></li>
+        <li><a href="#faq">FAQ</a></li>
         <li><a href="#team">Team</a></li>
       </ul>
 
@@ -157,6 +157,16 @@ const Landing: React.FC = () => {
         </a>
       </div>
       <p className="hero-proof">Preliminary MedQA results: 79.3% with 3 models vs 76.3% for the best single model</p>
+
+      <div className="debate-preview" role="img" aria-label="Example: three models give different answers, then a judge resolves them">
+        <p className="debate-q"><span>Illustrative example</span> Which drug blocks HIV reverse transcriptase without needing phosphorylation?</p>
+        <div className="debate-row">
+          <div className="debate-model"><b>Model A</b><i>Answer: C</i><small>Lamivudine blocks RT.</small></div>
+          <div className="debate-model"><b>Model B</b><i>Answer: A</i><small>Efavirenz needs no phosphorylation.</small></div>
+          <div className="debate-model"><b>Model C</b><i>Answer: A</i><small>Agrees with B after reviewing A.</small></div>
+        </div>
+        <div className="debate-verdict"><b>Judge verdict: A</b> Only efavirenz binds RT directly. Model A changed its answer after critique.</div>
+      </div>
     </div>
 
     <div className="hero-scroll" aria-hidden="true">
@@ -203,48 +213,22 @@ const Landing: React.FC = () => {
     </div>
   </div>
 
-  {/* ─── ABOUT ─── */}
+  {/* ─── PROBLEM ─── */}
   <section className="about" id="about" aria-labelledby="about-headline">
     <div className="container">
       <div className="about-grid">
         <div className="about-copy reveal">
-          <p className="section-label">The Premise</p>
-          <h2 className="section-headline" id="about-headline">Intelligence is rarely a solitary achievement.</h2>
-
-          <p>Large Language Models, used in isolation, hallucinate with confidence, produce inconsistent reasoning across separate invocations, and offer little transparency into how they reached their conclusions. The <strong>Arbiter system</strong> addresses this fundamental limitation by redesigning the architecture of AI reasoning itself.</p>
-
-          <p>Rather than trusting a single oracle, Arbiter convenes a structured deliberation: multiple independent models generating initial analyses, critiquing one another's reasoning through disciplined debate, and ultimately converging — or consciously dissenting — toward a final consensus mediated by a dedicated Arbiter judge.</p>
-
-          <p>The result is not merely a more accurate answer. It is a more <strong>honest, traceable, and reproducible</strong> one — a collective decision process designed for the high-stakes analytical demands where single-model failures are simply unacceptable.</p>
+          <p className="section-label">The problem</p>
+          <h2 className="section-headline" id="about-headline">One model can be confidently wrong.</h2>
+          <p>A single LLM can hallucinate, change its answer between runs, and rarely shows how it got there. That is a poor fit for high-stakes questions like medicine.</p>
+          <p><strong>Arbiter</strong> treats each answer as a hypothesis. Independent models argue it out, and a judge decides with the evidence in front of it.</p>
         </div>
-
         <div className="about-visual reveal">
           <div className="pipeline-card" aria-label="The Arbiter pipeline">
-            <p className="pipeline-title">// Arbiter Pipeline</p>
-
-            <div className="pipeline-step">
-              <div className="pipeline-step-num emerald" aria-hidden="true">01</div>
-              <div className="pipeline-step-text">
-                <h4>Expert Generation</h4>
-                <p>Multiple specialist LLMs independently analyse the query and produce their initial structured reasoning.</p>
-              </div>
-            </div>
-
-            <div className="pipeline-step">
-              <div className="pipeline-step-num primary" aria-hidden="true">02</div>
-              <div className="pipeline-step-text">
-                <h4>Structured Debate</h4>
-                <p>Models are exposed to one another's reasoning and invited to critique, defend, or revise their positions across successive rounds.</p>
-              </div>
-            </div>
-
-            <div className="pipeline-step">
-              <div className="pipeline-step-num sapphire" aria-hidden="true">03</div>
-              <div className="pipeline-step-text">
-                <h4>Arbiter Consensus</h4>
-                <p>A dedicated judge model synthesises the debate, resolves contradictions, and delivers a final, reasoned verdict with full attribution.</p>
-              </div>
-            </div>
+            <p className="pipeline-title">// How a question is handled</p>
+            <div className="pipeline-step"><div className="pipeline-step-num emerald" aria-hidden="true">01</div><div className="pipeline-step-text"><h4>Answer</h4><p>Several models reason about the question independently.</p></div></div>
+            <div className="pipeline-step"><div className="pipeline-step-num primary" aria-hidden="true">02</div><div className="pipeline-step-text"><h4>Debate</h4><p>They critique each other and defend or revise their answers.</p></div></div>
+            <div className="pipeline-step"><div className="pipeline-step-num sapphire" aria-hidden="true">03</div><div className="pipeline-step-text"><h4>Decide</h4><p>A judge model gives the final answer with its reasoning and attribution.</p></div></div>
           </div>
         </div>
       </div>
@@ -255,9 +239,9 @@ const Landing: React.FC = () => {
   <section className="how-it-works" id="how-it-works" aria-labelledby="how-headline">
     <div className="container">
       <div className="how-header reveal">
-        <p className="section-label">System Architecture</p>
-        <h2 className="section-headline" id="how-headline">Precision-engineered for collective intelligence.</h2>
-        <p className="section-sub">Every component of the Arbiter system is designed to surface the best reasoning, not merely the fastest answer.</p>
+        <p className="section-label">Why it works</p>
+        <h2 className="section-headline" id="how-headline">Built so you can check the answer.</h2>
+        <p className="section-sub">Each part exists to make answers more accurate or easier to verify.</p>
       </div>
 
       <div className="features-grid">
@@ -331,9 +315,9 @@ const Landing: React.FC = () => {
   <section className="results" id="results" aria-labelledby="results-headline">
     <div className="container results-inner">
       <div className="results-header reveal">
-        <p className="section-label">Benchmark Evidence</p>
-        <h2 className="section-headline" id="results-headline">Numbers that speak without equivocation.</h2>
-        <p className="section-sub">All benchmarks conducted on the Layered-Labs/BenchBase MedQA dataset — a recognised standard for assessing complex clinical reasoning under multi-choice pressure.</p>
+        <p className="section-label">Results · preliminary</p>
+        <h2 className="section-headline" id="results-headline">Debate beat the best single model.</h2>
+        <p className="section-sub">Tested on MedQA, a standard set of multiple-choice clinical reasoning questions.</p>
       </div>
 
       <div className="results-grid reveal" aria-label="Top-line results">
@@ -431,56 +415,19 @@ const Landing: React.FC = () => {
     </div>
   </section>
 
-  {/* ─── PHILOSOPHY ─── */}
-  <section className="philosophy" id="philosophy" aria-labelledby="philosophy-headline">
-    <div className="container">
-      <div className="philosophy-grid">
-        <div className="philosophy-quote reveal">
-          <blockquote>
-            "The strength of an argument lies not in the forcefulness of a single voice, but in the integrity of the process that tested it — and found it either wanting, or worthy."
-          </blockquote>
-        </div>
-
-        <div className="philosophy-pillars reveal">
-          <p className="section-label">Design Philosophy</p>
-          <h2 className="section-headline" id="philosophy-headline">Built on three uncompromising principles.</h2>
-
-          <div className="pillar">
-            <div className="pillar-icon emerald" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            </div>
-            <div>
-              <h4>Epistemic Humility</h4>
-              <p>No model is assumed to be the authority. Every answer is treated as a hypothesis until validated by peer scrutiny.</p>
-            </div>
-          </div>
-
-          <div className="pillar">
-            <div className="pillar-icon primary" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            </div>
-            <div>
-              <h4>Traceable Accountability</h4>
-              <p>Every reasoning step is preserved, attributed, and surfaced — creating an auditable trail from question to conclusion.</p>
-            </div>
-          </div>
-
-          <div className="pillar">
-            <div className="pillar-icon sapphire" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
-            </div>
-            <div>
-              <h4>Productive Disagreement</h4>
-              <p>Conflict between models is not a failure state — it is the mechanism. Contested cases reveal the contours of genuine ambiguity.</p>
-            </div>
-          </div>
-        </div>
+  {/* ─── FAQ ─── */}
+  <section className="faq" id="faq" aria-labelledby="faq-headline">
+    <div className="container faq-inner">
+      <div className="reveal">
+        <p className="section-label">Questions</p>
+        <h2 className="section-headline" id="faq-headline">Before you try it.</h2>
+      </div>
+      <div className="faq-list reveal">
+        <details><summary>Is this ready for real medical use?</summary><p>No. Arbiter is a university research project. Results are preliminary and it must not be used for clinical decisions.</p></details>
+        <details><summary>Why use several models instead of the best one?</summary><p>Models make different mistakes. When they disagree, the debate surfaces the conflict and the judge can correct an answer that one model got wrong.</p></details>
+        <details><summary>Does debate ever make an answer worse?</summary><p>It can. Our pilot runs include cases where the pipeline changed a correct answer to a wrong one, which is why every step is logged for review.</p></details>
+        <details><summary>Where do my questions go?</summary><p>The core models run locally through Ollama, so questions stay on your hardware. One configuration uses a cloud-hosted model; check the model list before entering sensitive data.</p></details>
+        <details><summary>What do I need to run it?</summary><p>A machine that can run Ollama models, plus the Arbiter backend. The app asks you to sign in.</p></details>
       </div>
     </div>
   </section>
@@ -489,9 +436,9 @@ const Landing: React.FC = () => {
   <section className="team" id="team" aria-labelledby="team-headline">
     <div className="container">
       <div className="team-header reveal">
-        <p className="section-label">The People</p>
-        <h2 className="section-headline" id="team-headline">A collaboration born of rigorous inquiry.</h2>
-        <p className="section-sub" style={{ margin: '0 auto' }}>Built by the MCS19 group at Monash University as a Final Year Project, with equal parts engineering precision and intellectual curiosity.</p>
+        <p className="section-label">The team</p>
+        <h2 className="section-headline" id="team-headline">Built by four students at Monash.</h2>
+        <p className="section-sub" style={{ margin: '0 auto' }}>Built by the MCS19 group at Monash University as a Final Year Project.</p>
       </div>
 
       <div className="team-grid">
@@ -572,7 +519,7 @@ const Landing: React.FC = () => {
       <p className="footer-copy">© 2026 MCS19 · Monash University. Academic research project.</p>
 
       <ul className="footer-links">
-        <li><a href="#about">About</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
         <li><a href="#results">Results</a></li>
         <li><Link to="/app">Enter App</Link></li>
       </ul>

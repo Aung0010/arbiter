@@ -1531,3 +1531,37 @@ html.dark .landing-page-root .theme-toggle .icon-moon {
   .landing-page-root .hero-badge { font-size: 11px; padding: 6px 12px; letter-spacing: .04em; }
   .landing-page-root .hero-proof { font-size: 12px; }
 }
+
+/* Hero product preview */
+.landing-page-root .debate-preview { margin: 48px auto 0; max-width: 720px; text-align: left; background: var(--c-surface-card); border: 1px solid var(--c-hairline); border-radius: var(--radius-xl); padding: 20px; box-shadow: var(--shadow-lift); }
+.landing-page-root .debate-q { font-size: 14px; color: var(--c-ink); margin-bottom: 14px; }
+.landing-page-root .debate-q span { display: block; font: 600 11px 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--c-muted); margin-bottom: 4px; }
+.landing-page-root .debate-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.landing-page-root .debate-model { background: var(--c-canvas-soft); border: 1px solid var(--c-hairline); border-radius: var(--radius-lg); padding: 12px; display: flex; flex-direction: column; gap: 2px; }
+.landing-page-root .debate-model b { font-size: 12px; color: var(--c-ink); }
+.landing-page-root .debate-model i { font: 600 12px 'JetBrains Mono', monospace; color: var(--c-primary); font-style: normal; }
+.landing-page-root .debate-model small { font-size: 12px; color: var(--c-muted); line-height: 1.4; }
+.landing-page-root .debate-verdict { margin-top: 10px; padding: 12px 14px; border-radius: var(--radius-lg); background: var(--c-emerald-glow); color: var(--c-emerald); font-size: 13px; line-height: 1.5; }
+.landing-page-root .debate-verdict b { margin-right: 6px; }
+@media (max-width: 640px) { .landing-page-root .debate-row { grid-template-columns: 1fr; } }
+
+/* FAQ */
+.landing-page-root .faq { background: var(--c-canvas); }
+.landing-page-root .faq-inner { display: grid; grid-template-columns: 1fr 1.6fr; gap: 64px; }
+@media (max-width: 900px) { .landing-page-root .faq-inner { grid-template-columns: 1fr; gap: 32px; } }
+.landing-page-root .faq-list details { border-bottom: 1px solid var(--c-hairline); padding: 20px 0; }
+.landing-page-root .faq-list summary { cursor: pointer; font-weight: 600; color: var(--c-ink); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.landing-page-root .faq-list summary::-webkit-details-marker { display: none; }
+.landing-page-root .faq-list summary::after { content: '+'; color: var(--c-muted); font-weight: 400; }
+.landing-page-root .faq-list details[open] summary::after { content: '–'; }
+.landing-page-root .faq-list p { margin-top: 10px; color: var(--c-body); font-size: 15px; line-height: 1.65; max-width: 60ch; }
+
+/* Hero: product visible above the fold */
+.landing-page-root .hero { min-height: 0; justify-content: flex-start; padding: 112px 32px 72px; }
+.landing-page-root .hero-badge { margin-bottom: 24px; }
+.landing-page-root .hero-eyebrow { margin-bottom: 12px; }
+.landing-page-root .hero-headline { font-size: clamp(40px, 6vw, 68px); margin-bottom: 20px; text-wrap: balance; }
+.landing-page-root .hero-sub { max-width: 640px; margin-bottom: 32px; text-wrap: balance; }
+.landing-page-root .hero-proof { margin-top: 20px; }
+.landing-page-root .debate-preview { margin-top: 32px; }
+.landing-page-root .hero-scroll { display: none; }
