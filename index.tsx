@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import App from './App';
+const App = lazy(() => import('./App'));
 import Landing from './pages/Landing';
 
 const rootElement = document.getElementById('root');
@@ -15,7 +15,14 @@ root.render(
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Landing />} />
-        <Route path="/app/*" element={<App />} />
+        <Route
+          path="/app/*"
+          element={
+            <Suspense fallback={null}>
+              <App />
+            </Suspense>
+          }
+        />
       </Routes>
     </BrowserRouter>
   </React.StrictMode>

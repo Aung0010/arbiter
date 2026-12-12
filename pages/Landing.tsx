@@ -1,8 +1,19 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import './landing.css';
 
 const Landing: React.FC = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const toggleTheme = () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.theme = isDark ? 'dark' : 'light';
+  };
+
   useEffect(() => {
+    document.title = 'Arbiter — Multiple AI models debate. You get one answer you can audit.';
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     // ─── Nav scroll state ───
     const nav = document.getElementById('main-nav');
     const onScroll = () => {
@@ -11,44 +22,39 @@ const Landing: React.FC = () => {
     window.addEventListener('scroll', onScroll, { passive: true });
 
     // ─── Fallback reveal for browsers without scroll-driven animations ───
+    let revealObserver: IntersectionObserver | undefined;
     if (!CSS.supports('animation-timeline', 'scroll()')) {
-      const reveals = document.querySelectorAll('.reveal');
-      const observer = new IntersectionObserver((entries) => {
+      revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add('in-view');
-            observer.unobserve(entry.target);
+            revealObserver?.unobserve(entry.target);
           }
         });
       }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-      reveals.forEach(el => observer.observe(el));
+      document.querySelectorAll('.reveal').forEach(el => revealObserver?.observe(el));
     }
 
-    // ─── Counter animation for stat numbers ───
-    const counters = document.querySelectorAll('.stat-number[data-count]');
-
+    // ─── Counter animation for stat numbers (skipped for reduced motion) ───
+    let raf = 0;
     const animateCounter = (el: Element) => {
       const targetStr = el.getAttribute('data-count');
       if (!targetStr) return;
       const target = parseFloat(targetStr);
-      const suffix = (el.textContent || '').trim().replace(/[\d.]/g, '').trim();
-      const isPercent = suffix.includes('%') || targetStr.includes('%');
-      const isSec = suffix.includes('s');
+      const unit = el.getAttribute('data-unit') === 's' ? 's' : '%';
+      if (reduceMotion) {
+        el.textContent = targetStr + unit;
+        return;
+      }
       const duration = 1600;
       const start = performance.now();
-
       const tick = (now: number) => {
-        const elapsed = now - start;
-        const progress = Math.min(elapsed / duration, 1);
-        // Ease out cubic
-        const eased = 1 - Math.pow(1 - progress, 3);
-        const current = target * eased;
-        el.textContent = current.toFixed(1).replace(/\.0$/, '') + (isSec ? 's' : '%');
-        if (progress < 1) requestAnimationFrame(tick);
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+        el.textContent = (target * eased).toFixed(1).replace(/\.0$/, '') + unit;
+        if (progress < 1) raf = requestAnimationFrame(tick);
       };
-
-      requestAnimationFrame(tick);
+      raf = requestAnimationFrame(tick);
     };
 
     const counterObserver = new IntersectionObserver((entries) => {
@@ -59,28 +65,29 @@ const Landing: React.FC = () => {
         }
       });
     }, { threshold: 0.5 });
-
-    counters.forEach(el => counterObserver.observe(el));
+    document.querySelectorAll('.stat-number[data-count]').forEach(el => counterObserver.observe(el));
 
     // ─── Staggered card entrance ───
-    const cards = document.querySelectorAll('.feature-card, .team-card, .result-cell');
-    cards.forEach((card, i) => {
+    document.querySelectorAll('.feature-card, .team-card, .result-cell').forEach((card, i) => {
       (card as HTMLElement).style.transitionDelay = `${(i % 3) * 80}ms`;
     });
 
     return () => {
       window.removeEventListener('scroll', onScroll);
+      revealObserver?.disconnect();
+      counterObserver.disconnect();
+      cancelAnimationFrame(raf);
     };
   }, []);
 
   return (
     <div className="landing-page-root">
-      
+      <a href="#main" className="skip-link">Skip to content</a>
 
   {/* ─── NAV ─── */}
   <nav id="main-nav" aria-label="Main navigation">
     <div className="nav-inner">
-      <a href="#" className="nav-logo" aria-label="Arbiter home">
+      <a href="#hero" className="nav-logo" aria-label="Arbiter home">
         <div className="nav-logo-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <path strokeLinecap="round" strokeLinejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
@@ -89,7 +96,7 @@ const Landing: React.FC = () => {
         <span className="nav-wordmark">Arbiter</span>
       </a>
 
-      <ul className="nav-links">
+      <ul className={`nav-links${menuOpen ? ' open' : ''}`} id="nav-links" onClick={() => setMenuOpen(false)}>
         <li><a href="#about">About</a></li>
         <li><a href="#how-it-works">How It Works</a></li>
         <li><a href="#results">Results</a></li>
@@ -98,17 +105,25 @@ const Landing: React.FC = () => {
 
       <div className="nav-cta">
         <a href="#results" className="btn-nav secondary">View Research</a>
-        <a href="/app" className="btn-nav primary">
+        <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label="Toggle light / dark theme">
+          <svg className="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" /></svg>
+          <svg className="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path strokeLinecap="round" d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+        </button>
+        <button type="button" className="theme-toggle nav-menu-btn" onClick={() => setMenuOpen(o => !o)} aria-label="Menu" aria-expanded={menuOpen} aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path strokeLinecap="round" d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+        <Link to="/app" className="btn-nav primary">
           Enter Arbiter
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M3 8h10m-4-4l4 4-4 4"/>
           </svg>
-        </a>
+        </Link>
       </div>
     </div>
   </nav>
 
   {/* ─── HERO ─── */}
+  <main id="main">
   <section className="hero" id="hero" aria-labelledby="hero-headline">
     <div className="hero-glow-1" aria-hidden="true"></div>
     <div className="hero-glow-2" aria-hidden="true"></div>
@@ -119,28 +134,29 @@ const Landing: React.FC = () => {
         MCS19 · Monash University FYP 2026
       </div>
 
-      <p className="hero-eyebrow">A Curated, Intelligent Concierge</p>
+      <p className="hero-eyebrow">Multi-LLM debate · Open research</p>
 
       <h1 className="hero-headline" id="hero-headline">
-        Where collective reason<br />
-        transcends the <em>singular.</em>
+        Don't trust one AI.<br />
+        Let several <em>argue it out.</em>
       </h1>
 
       <p className="hero-sub">
-        Arbiter orchestrates multiple language models in structured debate — surfacing truth through disagreement, consensus, and the rigorous logic of a multi-agent tribunal.
+        Arbiter has several language models answer your question independently, critique each other, and hand the case to a judge — so you get one answer plus the full reasoning behind it.
       </p>
 
       <div className="hero-actions">
-        <a href="/app" className="btn-primary" id="hero-cta">
+        <Link to="/app" className="btn-primary" id="hero-cta">
           Enter Arbiter
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M3 8h10m-4-4l4 4-4 4"/>
           </svg>
-        </a>
+        </Link>
         <a href="#results" className="btn-secondary">
           View Research Results
         </a>
       </div>
+      <p className="hero-proof">Preliminary MedQA results: 79.3% with 3 models vs 76.3% for the best single model</p>
     </div>
 
     <div className="hero-scroll" aria-hidden="true">
@@ -176,11 +192,11 @@ const Landing: React.FC = () => {
       </div>
       <div className="stat-item reveal">
         <span className="stat-number" data-count="62.5">0%</span>
-        <span className="stat-label">Contested Case Recovery</span>
+        <span className="stat-label">Contested Cases Recovered</span>
         <div className="stat-accent sapphire" aria-hidden="true"></div>
       </div>
       <div className="stat-item reveal">
-        <span className="stat-number" data-count="7.5">0s</span>
+        <span className="stat-number" data-count="7.5" data-unit="s">0s</span>
         <span className="stat-label">P50 Response Time</span>
         <div className="stat-accent gold" aria-hidden="true"></div>
       </div>
@@ -283,7 +299,7 @@ const Landing: React.FC = () => {
             </svg>
           </div>
           <h3>Measurable Performance Gains</h3>
-          <p>Benchmarked on MedQA, Arbiter's pipeline consistently surpasses the best individual model by statistically significant margins across all test series.</p>
+          <p>Benchmarked on MedQA, the debate pipeline outperforms the best individual model in our current runs. Results are preliminary and still being validated.</p>
         </div>
 
         <div className="feature-card reveal">
@@ -322,9 +338,9 @@ const Landing: React.FC = () => {
 
       <div className="results-grid reveal" aria-label="Top-line results">
         <div className="result-cell">
-          <span className="result-metric emerald">+7.2pp</span>
+          <span className="result-metric emerald">+8.6pp</span>
           <p className="result-label">Accuracy Lift</p>
-          <p className="result-desc">3-model debate system over the strongest single baseline on the full benchmark.</p>
+          <p className="result-desc">Best configuration (84.9%) over the strongest single model (Ministral-3 14B, 76.3%).</p>
         </div>
         <div className="result-cell">
           <span className="result-metric primary">64.7%</span>
@@ -332,14 +348,14 @@ const Landing: React.FC = () => {
           <p className="result-desc">Of initially incorrect answers corrected through the pipeline's structured debate process.</p>
         </div>
         <div className="result-cell">
-          <span className="result-metric sapphire">0%</span>
-          <p className="result-label">Pipeline Degradation</p>
-          <p className="result-desc">Zero cases where the debate pipeline produced a worse outcome than individual models acting alone.</p>
+          <span className="result-metric sapphire">3</span>
+          <p className="result-label">Auditable Stages</p>
+          <p className="result-desc">Diagnostician, Reviewer and Chief Medical Officer. Every stage is logged, so each answer can be traced.</p>
         </div>
       </div>
 
       {/* Benchmark table */}
-      <div className="reveal" style={{ overflowX: 'auto' }}>
+      <div className="reveal benchmark-wrap" tabIndex={0} role="region" aria-label="Benchmark table, scrollable">
         <table className="benchmark-table" aria-label="Full benchmark results by model configuration">
           <thead>
             <tr>
@@ -357,7 +373,7 @@ const Landing: React.FC = () => {
               <td>
                 <div className="accuracy-bar-wrap">
                   <div className="accuracy-bar-bg"><div className="accuracy-bar-fill bar-emerald" style={{ width: '68.9%' }}></div></div>
-                  <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.4)', whiteSpace: 'nowrap' }}>68.9%</span>
+                  <span className="bar-label">68.9%</span>
                 </div>
               </td>
             </tr>
@@ -368,18 +384,18 @@ const Landing: React.FC = () => {
               <td>
                 <div className="accuracy-bar-wrap">
                   <div className="accuracy-bar-bg"><div className="accuracy-bar-fill bar-primary" style={{ width: '76.3%' }}></div></div>
-                  <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.4)', whiteSpace: 'nowrap' }}>76.3%</span>
+                  <span className="bar-label">76.3%</span>
                 </div>
               </td>
             </tr>
             <tr>
-              <td>Baseline · Cloud</td>
+              <td>Baseline · 14B</td>
               <td>Qwen2.5:14b</td>
               <td>73.1%</td>
               <td>
                 <div className="accuracy-bar-wrap">
                   <div className="accuracy-bar-bg"><div className="accuracy-bar-fill bar-sapphire" style={{ width: '73.1%' }}></div></div>
-                  <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.4)', whiteSpace: 'nowrap' }}>73.1%</span>
+                  <span className="bar-label">73.1%</span>
                 </div>
               </td>
             </tr>
@@ -390,7 +406,7 @@ const Landing: React.FC = () => {
               <td>
                 <div className="accuracy-bar-wrap">
                   <div className="accuracy-bar-bg"><div className="accuracy-bar-fill bar-highlight" style={{ width: '79.3%' }}></div></div>
-                  <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.7)', whiteSpace: 'nowrap' }}>79.3%</span>
+                  <span className="bar-label">79.3%</span>
                 </div>
               </td>
             </tr>
@@ -401,7 +417,7 @@ const Landing: React.FC = () => {
               <td>
                 <div className="accuracy-bar-wrap">
                   <div className="accuracy-bar-bg"><div className="accuracy-bar-fill" style={{ width: '84.9%', background: 'var(--c-emerald-mid)' }}></div></div>
-                  <span style={{ fontSize: '12px', color: 'white', whiteSpace: 'nowrap', fontWeight: 700 }}>84.9%</span>
+                  <span className="bar-label strong">84.9%</span>
                 </div>
               </td>
             </tr>
@@ -409,8 +425,8 @@ const Landing: React.FC = () => {
         </table>
       </div>
 
-      <p style={{ textAlign: 'center', fontSize: '12px', color: 'rgba(255,255,255,0.3)', marginTop: '20px', fontFamily: "'JetBrains Mono', monospace" }}>
-        Dataset: Layered-Labs/benchbase-medqa · Split: test · p &lt; 0.001 (McNemar) against strongest single-model baseline
+      <p className="benchmark-note">
+        Dataset: Layered-Labs/benchbase-medqa · Split: test · Preliminary results, not yet independently replicated
       </p>
     </div>
   </section>
@@ -523,22 +539,23 @@ const Landing: React.FC = () => {
   {/* ─── CTA ─── */}
   <section className="cta-section" id="enter" aria-labelledby="cta-headline">
     <div className="cta-inner reveal">
-      <p className="section-label">Enter the Deliberation Chamber</p>
+      <p className="section-label">Try it</p>
       <h2 className="cta-headline" id="cta-headline">
-        Calm. Precise.<br />Unshakeably certain.
+        Ask once.<br />See every argument.
       </h2>
       <p className="cta-sub">
-        Experience the difference between a single voice and a chorus of disciplined minds. Submit a question. Watch the debate unfold. Receive an answer you can trust.
+        Submit a question, watch the models debate it, and read the judge's verdict with the reasoning attached.
       </p>
-      <a href="/app" className="cta-btn" id="main-cta">
+      <Link to="/app" className="cta-btn" id="main-cta">
         Enter Arbiter
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
           <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
         </svg>
-      </a>
-      <p className="cta-note">Requires local Ollama runtime on port 5050 · Backend on port 3001</p>
+      </Link>
+      <p className="cta-note">Models run on your own hardware via Ollama, so your questions stay local.</p>
     </div>
   </section>
+  </main>
 
   {/* ─── FOOTER ─── */}
   <footer>
@@ -557,7 +574,7 @@ const Landing: React.FC = () => {
       <ul className="footer-links">
         <li><a href="#about">About</a></li>
         <li><a href="#results">Results</a></li>
-        <li><a href="/app">Enter App</a></li>
+        <li><Link to="/app">Enter App</Link></li>
       </ul>
     </div>
   </footer>
